@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020910-964B-VanHerstraetenFixedSecondModePhotonMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\hat{\\sigma}^{k,l}_\\lambda$ be the state obtained by adding $k$ photons to the first mode and $l$ photons to the second mode of a two-mode squeezed vacuum, normalizing the resulting pure state, and tracing out the second mode. With $n\\in\\mathbb{N}$ the Schmidt index, its eigenvalue probabilities are\n\n$$\n\\begin{aligned}\nw_n^{k,l}(\\lambda)&=\\lambda^n\\binom{n+k}{k}\\binom{n+l}{l},\\\\\np_n^{k,l}(\\lambda)&=\\frac{w_n^{k,l}(\\lambda)}{\\displaystyle\\sum_{m=0}^{\\infty}w_m^{k,l}(\\lambda)}.\n\\end{aligned}\n$$\n\nThe authors report numerical evidence for the following comparison. Does it hold for all the indicated parameters?\n\n$$\n\\hat{\\sigma}^{0,l}_\\lambda\\succ\\hat{\\sigma}^{k,l}_\\lambda\n\\qquad (k,l\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\nEquivalently, for every such choice of parameters, does there exist a matrix $D$ satisfying the column-stochastic conditions below and the following identity?\n\n$$\np_i^{k,l}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}\\,p_j^{0,l}(\\lambda)\n\\qquad (i\\in\\mathbb{N}).\n$$",
+          "title": "Van Herstraeten–Cerf–Guha–Gagatsos question on photon-addition majorization with the second mode fixed",
+          "value": "The comparison asks whether adding photons to the first mode uniformly enhances entanglement in the sense of majorization when the squeezing and the second-mode addition are held fixed."
+        },
+        "zh": {
+          "statement": "设 $\\hat{\\sigma}^{k,l}_\\lambda$ 为在双模压缩真空的第一模添加 $k$ 个光子、在第二模添加 $l$ 个光子，将所得纯态归一化后对第二模取偏迹得到的约化态。以 $n\\in\\mathbb{N}$ 为 Schmidt 下标，其本征值概率为\n\n$$\n\\begin{aligned}\nw_n^{k,l}(\\lambda)&=\\lambda^n\\binom{n+k}{k}\\binom{n+l}{l},\\\\\np_n^{k,l}(\\lambda)&=\\frac{w_n^{k,l}(\\lambda)}{\\displaystyle\\sum_{m=0}^{\\infty}w_m^{k,l}(\\lambda)}.\n\\end{aligned}\n$$\n\n作者报告了支持下列主序关系的数值证据。该关系是否对所列参数全部成立？\n\n$$\n\\hat{\\sigma}^{0,l}_\\lambda\\succ\\hat{\\sigma}^{k,l}_\\lambda\n\\qquad (k,l\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\n等价地，对每一组这样的参数，是否存在满足下述列随机条件、且使下列等式成立的矩阵 $D$？\n\n$$\np_i^{k,l}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}\\,p_j^{0,l}(\\lambda)\n\\qquad (i\\in\\mathbb{N}).\n$$",
+          "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的固定第二模光子添加主序问题",
+          "value": "在压缩程度和第二模添加的光子数固定时，这一比较询问，对第一模添加光子能否始终在主序意义下增强纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Nicolas J. Cerf",
+          "Saikat Guha",
+          "Christos N. Gagatsos"
+        ],
+        "locator": "Section V, p. 11, right column, archived text lines 755–765. In the paragraph following Eq. (29), the authors write “we observe from numerics” and “appears to hold in general” for the comparison after a “fixed photon addition (or subtraction)” on the second mode.",
+        "path": "README.md",
+        "prior_credit": "Van Herstraeten, Cerf, Guha, and Gagatsos report the fixed-second-mode comparison as a numerical observation. Equation (29) gives the single-mode ladder for an untouched second mode, using Refs. [34–36]. Equations (4)–(6) describe the relevant mode exchange and photon addition and subtraction equivalences, with the single-mode identity credited to Ref. [17].",
+        "revision": "ebd28b59e51182ab6fe51501ec76afe80db596dd",
+        "sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0"
+      },
+      "state": "preparing",
+      "target_digest": "e0ea24f60bf8d4b0a5bedfd320998e560ff12033a62ebd369efb775331327746"
+    }
+  }
 }
