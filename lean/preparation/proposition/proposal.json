@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\hat{\\sigma}^{k,l}_\\lambda$ be the state obtained by adding $k$ photons to the first mode and $l$ photons to the second mode of a two-mode squeezed vacuum, normalizing the resulting pure state, and tracing out the second mode. With $n\\in\\mathbb{N}$ the Schmidt index, its eigenvalue probabilities are\n\n$$\n\\begin{aligned}\nw_n^{k,l}(\\lambda)&=\\lambda^n\\binom{n+k}{k}\\binom{n+l}{l},\\\\",
+      "id": "schmidt-weight",
+      "lean_fragment": "noncomputable def photonAdditionWeight (k l : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) * ((n + l).choose l : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_n^{k,l}(\\lambda)&=\\frac{w_n^{k,l}(\\lambda)}{\\displaystyle\\sum_{m=0}^{\\infty}w_m^{k,l}(\\lambda)}.\n\\end{aligned}\n$$",
+      "id": "normalized-spectrum",
+      "lean_fragment": "noncomputable def photonAdditionSpectrum (k l : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonAdditionWeight k l lam n / (∑' m : ℕ, photonAdditionWeight k l lam m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $\\mathbb{N}=\\{0,1,2,\\ldots\\}$ and $\\lambda=\\tanh^2 r$ for $r\\in[0,\\infty)$. Both states use the same $\\lambda$ and the same photon count $l$ on the second mode. At $\\lambda=0$, both spectra are the point mass at index zero, with $\\lambda^0=1$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (k l : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonSpectrumMajorizes (photonAdditionSpectrum 0 l lam)\n      (photonAdditionSpectrum k l lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Majorization is the probability-vector relation of Section I. With row and column indices in $\\mathbb{N}$, a column-stochastic matrix $D$ satisfies\n\n$$\n\\begin{aligned}\nD_{ij}&\\ge0,\\\\\n\\sum_{i=0}^{\\infty}D_{ij}&=1\\quad(j\\in\\mathbb{N}),\\\\\n\\sum_{j=0}^{\\infty}D_{ij}&\\le1\\quad(i\\in\\mathbb{N}).\n\\end{aligned}\n$$",
+      "id": "probability-and-stochasticity",
+      "lean_fragment": "def photonSpectrumMajorizes (p q : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1 ∧\n  ∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j) ∧\n    (∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ s : ℝ, HasSum (fun j : ℕ => D i j) s ∧ s ≤ 1) ∧\n    (∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors report numerical evidence for the following comparison. Does it hold for all the indicated parameters?\n\n$$\n\\hat{\\sigma}^{0,l}_\\lambda\\succ\\hat{\\sigma}^{k,l}_\\lambda\n\\qquad (k,l\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$",
+      "id": "universal-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k l : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonSpectrumMajorizes (photonAdditionSpectrum 0 l lam)\n      (photonAdditionSpectrum k l lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every such choice of parameters, does there exist a matrix $D$ satisfying the column-stochastic conditions below and the following identity?\n\n$$\np_i^{k,l}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}\\,p_j^{0,l}(\\lambda)\n\\qquad (i\\in\\mathbb{N}).\n$$",
+      "id": "matrix-action",
+      "lean_fragment": "(∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ebd28b59e51182ab6fe51501ec76afe80db596dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the full universal comparison through normalized Schmidt probabilities, including zero squeezing, and an infinite column-stochastic matrix mapping the baseline spectrum to the photon-added spectrum. A verified proof or disproof would settle this precise numerical observation.",
+      "credit": "Zacharie Van Herstraeten, Nicolas J. Cerf, Saikat Guha and Christos N. Gagatsos raise the comparison in arXiv:2312.02066v2, Section V, p. 11 right column after Eq. (29). The single-mode ladder uses Refs. [34–36], and the single-mode addition/subtraction identity is credited to Ref. [17].",
+      "motivation": "Determine whether ideal photon addition to the first mode always enhances the entanglement of a two-mode squeezed state when both the squeezing and second-mode addition count are held fixed, in the precise sense of spectral majorization.",
+      "statement": "Let $\\hat{\\sigma}^{k,l}_\\lambda$ be the state obtained by adding $k$ photons to the first mode and $l$ photons to the second mode of a two-mode squeezed vacuum, normalizing the resulting pure state, and tracing out the second mode. With $n\\in\\mathbb{N}$ the Schmidt index, its eigenvalue probabilities are\n\n$$\n\\begin{aligned}\nw_n^{k,l}(\\lambda)&=\\lambda^n\\binom{n+k}{k}\\binom{n+l}{l},\\\\\np_n^{k,l}(\\lambda)&=\\frac{w_n^{k,l}(\\lambda)}{\\displaystyle\\sum_{m=0}^{\\infty}w_m^{k,l}(\\lambda)}.\n\\end{aligned}\n$$\n\nThe authors report numerical evidence for the following comparison. Does it hold for all the indicated parameters?\n\n$$\n\\hat{\\sigma}^{0,l}_\\lambda\\succ\\hat{\\sigma}^{k,l}_\\lambda\n\\qquad (k,l\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\nEquivalently, for every such choice of parameters, does there exist a matrix $D$ satisfying the column-stochastic conditions below and the following identity?\n\n$$\np_i^{k,l}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}\\,p_j^{0,l}(\\lambda)\n\\qquad (i\\in\\mathbb{N}).\n$$",
+      "title": "Van Herstraeten–Cerf–Guha–Gagatsos question on photon-addition majorization with the second mode fixed"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以归一化 Schmidt 概率和无限列随机矩阵表达全部自然数光子计数及物理压缩范围的比较，包含零压缩边界，并要求将基准谱映射到添加后的谱。证明或否证将解决该精确数值观察。",
+      "credit": "该比较由 Zacharie Van Herstraeten、Nicolas J. Cerf、Saikat Guha 和 Christos N. Gagatsos 在 arXiv:2312.02066v2 第 V 节第 11 页右栏式 (29) 后提出。已有单模主序阶梯援引参考文献 [34–36]，单模加减恒等式归功于参考文献 [17]。",
+      "motivation": "确定压缩参数和第二模添加的光子数固定时，第一模的理想光子添加是否总能在约化态谱主序意义下增强双模压缩态的纠缠。",
+      "statement": "设 $\\hat{\\sigma}^{k,l}_\\lambda$ 为在双模压缩真空的第一模添加 $k$ 个光子、在第二模添加 $l$ 个光子，将所得纯态归一化后对第二模取偏迹得到的约化态。以 $n\\in\\mathbb{N}$ 为 Schmidt 下标，其本征值概率为\n\n$$\n\\begin{aligned}\nw_n^{k,l}(\\lambda)&=\\lambda^n\\binom{n+k}{k}\\binom{n+l}{l},\\\\\np_n^{k,l}(\\lambda)&=\\frac{w_n^{k,l}(\\lambda)}{\\displaystyle\\sum_{m=0}^{\\infty}w_m^{k,l}(\\lambda)}.\n\\end{aligned}\n$$\n\n作者报告了支持下列主序关系的数值证据。该关系是否对所列参数全部成立？\n\n$$\n\\hat{\\sigma}^{0,l}_\\lambda\\succ\\hat{\\sigma}^{k,l}_\\lambda\n\\qquad (k,l\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\n等价地，对每一组这样的参数，是否存在满足下述列随机条件、且使下列等式成立的矩阵 $D$？\n\n$$\np_i^{k,l}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}\\,p_j^{0,l}(\\lambda)\n\\qquad (i\\in\\mathbb{N}).\n$$",
+      "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的固定第二模光子添加主序问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020910-964B-VanHerstraetenFixedSecondModePhotonMajorization",
+  "review_scope": {
+    "boundary_cases": "k=0 gives coincident spectra. At lambda=0 only n=0 has nonzero weight, yielding the point mass on both sides under the natural-exponent convention. l=0 is the single-mode ladder in Eq. (29). Positive subtraction at lambda=0 annihilates the TMSV, so the ancillary signed equivalence is stated only for 0<lambda<1.",
+    "correspondence": {
+      "conclusion": "For each admissible triple, the probability vector with counts (0,l) majorizes that with counts (k,l), meaning that a nonnegative matrix with unit column sums, row sums at most one, and genuine convergent row action sends the former to the latter.",
+      "correspondence": "The weight and probability functions coincide with the displayed normalized Schmidt probabilities. The predicate explicitly requires probability normalization and the matrix conditions of Section I. The order of arguments to photonSpectrumMajorizes agrees with the direction in Section V and the README matrix identity.",
+      "definitions": "The TMSV expansion in Eq. (1), normalized reduced state in Eq. (3), and creation amplitudes in Table I give weights lambda^n times choose(n+k,k) times choose(n+l,l). Their normalized probabilities are the Schmidt eigenvalue probabilities. Section I defines the countable column-stochastic relation.",
+      "hypotheses": "Both photon counts range over all naturals including zero, and the same real 0 ≤ lambda < 1 and same second-mode count l occur on both sides. The interval is the exact range of tanh² r for finite r≥0.",
+      "reviewer": "site-review-uPRYwOAURszuwqgNpHPQ_oH-f54IDP5I1tQUmdZFCKA",
+      "scope": "The precise written comparison for k,l ∈ ℕ concerns ideal additions. The surrounding signed-operation notation and the single-mode spectral equivalence are contextual, with normalization restricted to nonzero output. The subsequent equal-pair comparison, adjacent-pair chain and fixed-total comparison are distinct comparisons.",
+      "source_statement": "Section V of arXiv:2312.02066v2, p. 11 right column after Eq. (29), archived newline-counted lines 754–764, reports numerical evidence for sigma^(0,l) ≻ sigma^(k,l) for all k,l ∈ ℕ and all physical lambda. Sections I–II give the majorization and spectral definitions."
+    },
+    "dependencies": "Use the exact cited text of Sections I and II(a), Eqs. (1), (3), (4), (6), Table I, and Section V immediately after Eq. (29). The frozen Lean target imports Mathlib and defines its own weights, spectra and matrix predicate. The registered Appendix D coefficient result addresses equal-pair comparison and supplies no complete fixed-second-mode solution in the handed-off evidence.",
+    "domains": "Natural photon counts and Schmidt indices, real normalized probability values and real squeezing parameter in [0,1). The matrix is a function ℕ → ℕ → ℝ and its row and column conditions use convergent countable sums.",
+    "nonvacuity": "For every admissible pair of counts, the index-zero weight is one. For positive lambda the consecutive-weight ratio tends to lambda<1 and yields a finite positive normalizer, and zero squeezing has normalizer one. The domain includes k,l>0 and positive squeezing, so the universal comparison includes genuinely distinct probability distributions.",
+    "preparer": "site-publication-ebd28b59e51182ab6fe51501ec76afe80db596dd",
+    "reviewer": "site-review-uPRYwOAURszuwqgNpHPQ_oH-f54IDP5I1tQUmdZFCKA",
+    "source_sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0",
+    "target_digest": "e0ea24f60bf8d4b0a5bedfd320998e560ff12033a62ebd369efb775331327746"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Nicolas J. Cerf",
+      "Saikat Guha",
+      "Christos N. Gagatsos"
+    ],
+    "locator": "Section V, p. 11, right column, archived text lines 755–765. In the paragraph following Eq. (29), the authors write “we observe from numerics” and “appears to hold in general” for the comparison after a “fixed photon addition (or subtraction)” on the second mode.",
+    "path": "README.md",
+    "prior_credit": "Van Herstraeten, Cerf, Guha, and Gagatsos report the fixed-second-mode comparison as a numerical observation. Equation (29) gives the single-mode ladder for an untouched second mode, using Refs. [34–36]. Equations (4)–(6) describe the relevant mode exchange and photon addition and subtraction equivalences, with the single-mode identity credited to Ref. [17].",
+    "revision": "ebd28b59e51182ab6fe51501ec76afe80db596dd",
+    "sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0"
+  },
+  "source_digest": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0",
+  "sources": {
+    "README.md": {
+      "sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Squared Schmidt amplitudes for ideal photon addition, up to a factor\n    independent of the Schmidt index. -/\nnoncomputable def photonAdditionWeight (k l : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) * ((n + l).choose l : ℝ)\n\n/-- The normalized spectrum in Schmidt index order. -/\nnoncomputable def photonAdditionSpectrum (k l : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonAdditionWeight k l lam n / (∑' m : ℕ, photonAdditionWeight k l lam m)\n\n/-- Section I of arXiv:2312.02066v2 defines p ≻ q by q = Dp for a\n    nonnegative matrix D with unit column sums and row sums at most one. -/\ndef photonSpectrumMajorizes (p q : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1 ∧\n  ∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j) ∧\n    (∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ s : ℝ, HasSum (fun j : ℕ => D i j) s ∧ s ≤ 1) ∧\n    (∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))\n\n/-- The fixed-second-mode comparison raised in Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k l : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonSpectrumMajorizes (photonAdditionSpectrum 0 l lam)\n      (photonAdditionSpectrum k l lam)\n",
+    "state": "preparing",
+    "target_digest": "e0ea24f60bf8d4b0a5bedfd320998e560ff12033a62ebd369efb775331327746"
+  },
+  "target_id": "proposition"
+}

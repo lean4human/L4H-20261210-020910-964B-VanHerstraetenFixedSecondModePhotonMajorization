@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When k or l is zero the corresponding choose factor equals one. When lambda is zero the natural exponent at n=0 gives one and each positive-index weight vanishes.",
+      "clause": "schmidt-weight",
+      "conclusion": "The weight in Lean equals the unnormalized squared Schmidt amplitude after removal of a common n-independent factor. Both choose arguments and natural powers agree with the displayed formula.",
+      "definitions": "Equation (1) has squared TMSV amplitudes (1-lambda) lambda^n. Applying the Table I creation amplitudes on both modes multiplies these by (n+k)!/n! and (n+l)!/n!. Cancel the common positive factor (1-lambda) k! l! when normalizing, leaving the two binomial factors in the frozen formula.",
+      "dependencies": "The calculation uses the TMSV expansion (1), the normalization and partial trace in (3), and the creation row of Table I. The Lean fragment uses real multiplication, Nat.choose, and natural exponents from Mathlib.",
+      "hypotheses": "The operations are ideal photon additions with k and l natural numbers. The final target restricts the real squeezing parameter to 0 ≤ lambda < 1, precisely the range of tanh² r for finite nonnegative r.",
+      "nonvacuity": "The weight at n=0 is always one in the given domain. For positive lambda all weights are positive, and the geometric decay dominates both fixed-degree polynomial binomial factors.",
+      "quantifiers": "For every nonnegative integer k and l, and every Schmidt index n, the weight is a real function of lambda. The final target quantifies all k and l.",
+      "scope_and_credit": "The weight is the spectral expression implied by Van Herstraeten, Cerf, Guha and Gagatsos, Sections II(a) and III, with the Schmidt index used for spectral probabilities. Appendix D Eq. (D2) is the special case k=l.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lambda=0 the denominator is one and the spectrum is concentrated at n=0. When k=l=0 it is the geometric thermal probability vector (1-lambda) lambda^n of Eq. (2).",
+      "clause": "normalized-spectrum",
+      "conclusion": "The frozen division by the real infinite sum gives exactly the normalized probabilities in the README. The target additionally requires their nonnegativity and HasSum with total one.",
+      "definitions": "The denominator is the sum of all the nonnegative photon addition weights. The vectors |n+k,n+l⟩ have mutually orthogonal local factors, giving probabilities in Schmidt index order after the partial trace.",
+      "dependencies": "Equations (1) and (3) and Table I establish the Schmidt amplitudes, while Eq. (D2) confirms the same normalization for equal additions. Mathlib supplies the real countable sum notation and HasSum.",
+      "hypotheses": "The finite nonnegative photon counts and 0 ≤ lambda < 1 imply summability. For positive lambda the ratio of consecutive weights tends to lambda, and the zero case has only one nonzero term.",
+      "nonvacuity": "The denominator is finite and at least one since the index-zero weight equals one. Division therefore yields a valid probability vector for each admissible parameter triple.",
+      "quantifiers": "Each normalized value is indexed by arbitrary n in ℕ, with one common denominator summing over every m in ℕ for the fixed triple k,l,lambda.",
+      "scope_and_credit": "The spectral probability model records the original ideal photon-addition setting. The normalization is derived directly from the amplitudes in the paper and requires the full countable Schmidt index set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 is equality of the two spectra, l=0 is the single-mode ladder of Eq. (29) iterated from zero, and lambda=0 is the point mass on both sides. The limit lambda=1 is outside the physical range.",
+      "clause": "parameter-domain",
+      "conclusion": "The two spectra compared use photon counts (0,l) and (k,l) respectively at the same squeezing. The source displays a universal quantifier over all natural k,l and all physical lambda.",
+      "definitions": "ℕ is Lean Nat including zero, and ℝ is the real type. The function r ↦ tanh² r maps all finite r≥0 onto [0,1), so quantifying lam directly preserves the squeezing domain.",
+      "dependencies": "Section II defines lambda and the operations, Section V supplies the explicit universal natural-number comparison, and Eqs. (4) and (6) establish single-mode spectral equivalences for normalizable states.",
+      "hypotheses": "The only squeezing hypotheses are 0 ≤ lam and lam < 1. Both photon numbers are natural, so no further sign hypotheses are needed for the stated ideal additions.",
+      "nonvacuity": "All natural photon counts and every physical squeezing value are covered. For example, lambda=0 and lambda=1/2 are valid parameter choices with well-defined normalized spectra.",
+      "quantifiers": "The natural variables k,l and real lam are universally bound. Both occurrences of the spectrum share l and lam. The witness matrix is existentially quantified within majorization for each parameter triple.",
+      "scope_and_credit": "The registered question is precisely the comparison written with k,l ∈ ℕ in Section V. The contextual discussion of signed operations includes a single-mode subtraction identity from Ref. [17], with the positive-lambda restriction stated in the README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity matrix meets the column and row conditions and produces its original probability vector. This covers coincident spectra at k=0 or lambda=0 without additional hypotheses.",
+      "clause": "probability-and-stochasticity",
+      "conclusion": "The required matrix has each column sum equal to one and each row sum equal to a real s≤1. The HasSum witnesses preclude assigning a finite value to a divergent row series.",
+      "definitions": "Section I defines p ≻ q for probability vectors by q=Dp with nonnegative entries, unit column sums, and row sums at most one. HasSum expresses genuine convergent real sums on the full countable domains.",
+      "dependencies": "Section I, archived text lines 121–133, is the direct source for the infinite-dimensional probability and spectral definition. The Lean proof obligation uses real functions and countable HasSum from Mathlib.",
+      "hypotheses": "The input p and output q must have nonnegative entries and total mass one. The Lean definition includes these conditions along with the matrix conditions, as required by the source definition of probability-vector majorization.",
+      "nonvacuity": "The countable identity matrix provides a witness for every probability vector compared with itself. For distinct admissible spectra the proposition genuinely requires an appropriate matrix taking the specified input to output.",
+      "quantifiers": "Both probability vectors range over all natural indices. One matrix D has nonnegative values for every pair i,j, column constraints for every j and row constraints and output identity for every i.",
+      "scope_and_credit": "This is the column-stochastic convention explicitly cited by the article in Section I and Ref. [25]. The row and column asymmetry matches that convention and the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary cases k=0 and lambda=0 reduce to identical probability vectors. With l=0, the already-stated Eq. (29) supplies the corresponding single-mode ladder in the source. General k,l remain the registered question.",
+      "clause": "universal-comparison",
+      "conclusion": "The frozen proposition asserts photonSpectrumMajorizes with (0,l) as input and (k,l) as output. This is exactly sigma^(0,l) ≻ sigma^(k,l) in the numerical observation at archived lines 760–764.",
+      "definitions": "Majorization of the one-mode reduced density operators is identified with majorization of their Schmidt probability vectors by Section I. The two vectors use the normalized photon addition weights of the preceding clauses.",
+      "dependencies": "Section V, p. 11 right column immediately after Eq. (29), explicitly states the direction and quantifiers. The separate higher equal-pair conjecture in the next paragraph has different endpoints.",
+      "hypotheses": "The second-mode addition count and squeezing parameter are shared. No upper bound on k or l and no assumption of a strict positive first-mode addition is introduced.",
+      "nonvacuity": "The hypotheses include nonzero squeezing and two positive addition counts, for example k=l=1 and lambda=1/2. The general comparison therefore goes beyond the identity and single-mode cases.",
+      "quantifiers": "The target quantifies every pair of natural photon counts and all real lambda in the physical interval. The quantifier order allows the majorization witness to depend on each of these parameters.",
+      "scope_and_credit": "The four named authors describe numerical observation and say the comparison appears to hold in general. The frozen registration records that open question and credits the previously known single-mode ladder from Refs. [34–36].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the spectra agree the identity matrix yields a convergent row sum with only one potentially nonzero term, including when the spectrum is supported solely at index zero.",
+      "clause": "matrix-action",
+      "conclusion": "The formula and Lean both require p_i^(k,l) to equal the infinite sum of D_ij times p_j^(0,l). The placement of indices and the direction of the linear action match.",
+      "definitions": "The majorization relation places the baseline vector p in the input and the photon-added vector q in the output. The equation HasSum of D i j multiplied by p j to q i is the infinite matrix action.",
+      "dependencies": "Section I gives q=Dp as the defining relation, while Section V identifies the two reduced-state spectra. The frozen HasSum expression expresses the entire infinite row sum.",
+      "hypotheses": "The shared physical parameter domain gives normalized nonnegative input and output probabilities. Each matrix column has sum one, each row has sum at most one and all entries are nonnegative.",
+      "nonvacuity": "For arbitrary fixed admissible parameters the row sum is a substantive constraint on a common witness. The input and output have positive total mass, so an all-zero matrix cannot meet the column conditions.",
+      "quantifiers": "After k,l,lambda are fixed, there is a single D for those parameters such that the product identity holds for every output row i and sums over all input columns j.",
+      "scope_and_credit": "The equivalence follows directly from the authors’ definition of probability-vector majorization, using the normalized Schmidt probabilities of their filtered states.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9701a3993d1f8be1b5a7277c0de3d99e30f8233f71428b82361e12d7e96b545d",
+  "repository": "lean4human/L4H-20261210-020910-964B-VanHerstraetenFixedSecondModePhotonMajorization",
+  "reviewer_operation": "site-review-uPRYwOAURszuwqgNpHPQ_oH-f54IDP5I1tQUmdZFCKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full explicit comparison in Section V, p. 11 right column after Eq. (29), uses the same l and lambda for the two states, natural k,l and every physical squeezing value. Equations (1), (3), Table I and the Section I majorization definition supply the precise spectral probabilities and matrix action. The frozen README contains these definitions, the physical range, the universal direction, and the column and row conditions. Each is anchored to a substantive Lean fragment, including nonnegativity and genuine countable sums. The source describes numerical support only. The neighboring equal-pair conjecture, its stronger Appendix D matrix-coefficient conjecture, and the adjacent-pair and fixed-total numerical observations have different endpoints and are tracked at their own coordinates. The contextual single-mode addition/subtraction equivalence is conditional on normalizability and the registered formula uses natural photon counts, with lambda=0 covered for additions.",
+  "source_digest": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0",
+  "target_id": "proposition"
+}
