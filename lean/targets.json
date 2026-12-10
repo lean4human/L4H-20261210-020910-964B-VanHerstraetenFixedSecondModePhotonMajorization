@@ -24,6 +24,30 @@
           "value": "在压缩程度和第二模添加的光子数固定时，这一比较询问，对第一模添加光子能否始终在主序意义下增强纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "k=0 gives coincident spectra. At lambda=0 only n=0 has nonzero weight, yielding the point mass on both sides under the natural-exponent convention. l=0 is the single-mode ladder in Eq. (29). Positive subtraction at lambda=0 annihilates the TMSV, so the ancillary signed equivalence is stated only for 0<lambda<1.",
+        "correspondence": {
+          "conclusion": "For each admissible triple, the probability vector with counts (0,l) majorizes that with counts (k,l), meaning that a nonnegative matrix with unit column sums, row sums at most one, and genuine convergent row action sends the former to the latter.",
+          "correspondence": "The weight and probability functions coincide with the displayed normalized Schmidt probabilities. The predicate explicitly requires probability normalization and the matrix conditions of Section I. The order of arguments to photonSpectrumMajorizes agrees with the direction in Section V and the README matrix identity.",
+          "definitions": "The TMSV expansion in Eq. (1), normalized reduced state in Eq. (3), and creation amplitudes in Table I give weights lambda^n times choose(n+k,k) times choose(n+l,l). Their normalized probabilities are the Schmidt eigenvalue probabilities. Section I defines the countable column-stochastic relation.",
+          "hypotheses": "Both photon counts range over all naturals including zero, and the same real 0 ≤ lambda < 1 and same second-mode count l occur on both sides. The interval is the exact range of tanh² r for finite r≥0.",
+          "reviewer": "site-review-uPRYwOAURszuwqgNpHPQ_oH-f54IDP5I1tQUmdZFCKA",
+          "scope": "The precise written comparison for k,l ∈ ℕ concerns ideal additions. The surrounding signed-operation notation and the single-mode spectral equivalence are contextual, with normalization restricted to nonzero output. The subsequent equal-pair comparison, adjacent-pair chain and fixed-total comparison are distinct comparisons.",
+          "source_statement": "Section V of arXiv:2312.02066v2, p. 11 right column after Eq. (29), archived newline-counted lines 754–764, reports numerical evidence for sigma^(0,l) ≻ sigma^(k,l) for all k,l ∈ ℕ and all physical lambda. Sections I–II give the majorization and spectral definitions."
+        },
+        "dependencies": "Use the exact cited text of Sections I and II(a), Eqs. (1), (3), (4), (6), Table I, and Section V immediately after Eq. (29). The frozen Lean target imports Mathlib and defines its own weights, spectra and matrix predicate. The registered Appendix D coefficient result addresses equal-pair comparison and supplies no complete fixed-second-mode solution in the handed-off evidence.",
+        "domains": "Natural photon counts and Schmidt indices, real normalized probability values and real squeezing parameter in [0,1). The matrix is a function ℕ → ℕ → ℝ and its row and column conditions use convergent countable sums.",
+        "evidence": {
+          "audit_sha256": "9c893bae9cf7a348c9ca604c4d5b7ba3958c68f129a95515c925ada9ed444f9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9701a3993d1f8be1b5a7277c0de3d99e30f8233f71428b82361e12d7e96b545d"
+        },
+        "nonvacuity": "For every admissible pair of counts, the index-zero weight is one. For positive lambda the consecutive-weight ratio tends to lambda<1 and yields a finite positive normalizer, and zero squeezing has normalizer one. The domain includes k,l>0 and positive squeezing, so the universal comparison includes genuinely distinct probability distributions.",
+        "preparer": "site-publication-ebd28b59e51182ab6fe51501ec76afe80db596dd",
+        "reviewer": "site-review-uPRYwOAURszuwqgNpHPQ_oH-f54IDP5I1tQUmdZFCKA",
+        "source_sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0",
+        "target_digest": "e0ea24f60bf8d4b0a5bedfd320998e560ff12033a62ebd369efb775331327746"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -37,7 +61,7 @@
         "revision": "ebd28b59e51182ab6fe51501ec76afe80db596dd",
         "sha256": "110737729227999989029836ec8a1d3328b959bc3252111c5e1b37f1a2f654e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0ea24f60bf8d4b0a5bedfd320998e560ff12033a62ebd369efb775331327746"
     }
   }
